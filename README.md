@@ -6,6 +6,10 @@ SEO for the [Frootbox CMS](https://github.com/Frootbox/frootbox):
   `hreflang` alternates, without locked pages and pages excluded from
   search engines
 - `/robots.txt` that points to the sitemap
+- `/llms.txt` for language models after [llmstxt.org](https://llmstxt.org),
+  written in the backend (action `frootbox/seo/llms.update`) or made from
+  the published pages: the name of the website, the description of the
+  start page and every page with its description, one file per address
 - Open Graph and Twitter card tags, with the first image of the page or
   the image of an object such as a news article
 - Structured data as JSON-LD: `WebSite` on the start page,

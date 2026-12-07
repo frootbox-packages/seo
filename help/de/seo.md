@@ -30,6 +30,19 @@ wenn Du die Seite veröffentlichst.
 - **Hinweis:** gut zu wissen, z. B. eine etwas lange Beschreibung oder
   eine Seite, die von Suchmaschinen ausgenommen ist.
 
+## llms.txt
+
+Sprachmodelle wie ChatGPT oder Claude lesen `/llms.txt`, um die
+Website schnell kennenzulernen. Ohne Dein Zutun macht die Website sie
+aus den veröffentlichten Seiten: ihr Name, die Beschreibung der
+Startseite und jede Seite mit ihrer Beschreibung. Unter
+**SEO → llms.txt** schreibst Du einen eigenen Text in Markdown, z. B.
+was der Betrieb anbietet und welche Seiten am wichtigsten sind. Ein
+leeres Feld bringt die aus den Seiten gemachte Datei zurück. Eine
+Änderung geht beim Speichern online.
+
+Eine Sprache mit eigener Domain hat eine eigene Datei.
+
 ## Was von selbst passiert
 
 Die Website listet jede veröffentlichte Seite für Suchmaschinen unter

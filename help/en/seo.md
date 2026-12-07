@@ -30,6 +30,18 @@ publish the page.
 - **Notice:** good to know, e.g. a description that is a bit long, or
   a page that is excluded from search engines.
 
+## llms.txt
+
+Language models such as ChatGPT or Claude read `/llms.txt` to learn
+about the website quickly. Without you doing anything, the website makes
+it from the published pages: its name, the description of the start
+page and every page with its description. Under **SEO → llms.txt** you
+write your own text in Markdown, e.g. what the business offers and
+which pages matter most. An empty field brings back the file made from
+the pages. A change goes online as soon as you save.
+
+A language with a domain of its own has its own file.
+
 ## What happens by itself
 
 The website lists every published page for search engines at

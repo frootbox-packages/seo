@@ -1,6 +1,6 @@
 # German texts of SEO: the screen and the hints of the check (decision 0223).
 "SEO": "SEO"
-"Sitemap, robots.txt, Open Graph, structured data and a check of every page": "Sitemap, robots.txt, Open Graph, strukturierte Daten und eine Prüfung jeder Seite"
+"Sitemap, robots.txt, llms.txt, Open Graph, structured data and a check of every page": "Sitemap, robots.txt, llms.txt, Open Graph, strukturierte Daten und eine Prüfung jeder Seite"
 "What search engines show of each page. You change title and description in the settings of the page.": "Was Suchmaschinen von jeder Seite zeigen. Titel und Beschreibung änderst Du in den Einstellungen der Seite."
 "No page has a warning.": "Keine Seite hat eine Warnung."
 "{count} page with hints": { one: "{count} Seite mit Hinweisen", other: "{count} Seiten mit Hinweisen" }
@@ -17,3 +17,12 @@
 "The same title as the page \"{page}\".": "Derselbe Titel wie die Seite „{page}“."
 "The same description as the page \"{page}\".": "Dieselbe Beschreibung wie die Seite „{page}“."
 "Checks title and description of the pages for search engines: missing, too short, too long or the same as on another page": "Prüft Titel und Beschreibung der Seiten für Suchmaschinen: fehlt, zu kurz, zu lang oder wie auf einer anderen Seite"
+"Shows the llms.txt of the website for language models, one per address: the text written by hand and the one made from the pages": "Zeigt die llms.txt der Website für Sprachmodelle, eine je Adresse: den von Hand geschriebenen Text und den aus den Seiten gemachten"
+"Writes the llms.txt of the website for language models in Markdown; an empty text lets the website make it from the pages again": "Schreibt die llms.txt der Website für Sprachmodelle in Markdown; ein leerer Text lässt die Website sie wieder aus den Seiten machen"
+"What language models such as ChatGPT or Claude read first about the website: a short summary and the most important pages in Markdown.": "Was Sprachmodelle wie ChatGPT oder Claude zuerst über die Website lesen: eine kurze Zusammenfassung und die wichtigsten Seiten in Markdown."
+"Made from the pages": "Aus den Seiten gemacht"
+"Written by hand": "Von Hand geschrieben"
+"Text in Markdown": "Text in Markdown"
+"Left empty, the website makes the file from the published pages, as shown in the field. Changes go online when you save.": "Bleibt das Feld leer, macht die Website die Datei aus den veröffentlichten Seiten, wie im Feld zu sehen. Änderungen gehen beim Speichern online."
+"The llms.txt is saved and online.": "Die llms.txt ist gespeichert und online."
+"There is no llms.txt for the language \"{language}\". Languages: {languages}.": "Für die Sprache „{language}“ gibt es keine llms.txt. Sprachen: {languages}."

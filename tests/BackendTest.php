@@ -13,11 +13,13 @@ use Frootbox\Core\Action\Context;
 use Frootbox\Core\Extension\Extensions;
 use Frootbox\Core\Page\CreatePage;
 use Frootbox\Core\Tests\Support\FixtureSite;
+use Frootbox\Seo\Backend\LlmsScreenHandler;
 use Frootbox\Seo\Backend\SeoHandler;
 use Frootbox\Seo\SeoExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(SeoHandler::class)]
+#[CoversClass(LlmsScreenHandler::class)]
 #[CoversClass(SeoExtension::class)]
 final class BackendTest extends BackendTestCase
 {
@@ -57,5 +59,29 @@ final class BackendTest extends BackendTestCase
 
         $this->createUser('nobody@example.org', []);
         self::assertSame(403, $this->request('GET', '/cms/seo', session: $this->signIn('nobody@example.org'))->getStatusCode());
+    }
+
+    public function testTheLlmsTxtIsWrittenBelowSeo(): void
+    {
+        $this->runner()->run(new CreatePage('acme/base/Page', ['de' => ['title' => 'Start']]), Context::system());
+        $this->createUser('editor@example.org', ['editor']);
+        $editor = $this->signIn('editor@example.org');
+
+        self::assertStringContainsString('href="/cms/seo/llms"', $this->html($this->request('GET', '/cms/seo', session: $editor)));
+
+        $html = $this->html($this->request('GET', '/cms/seo/llms', session: $editor));
+        self::assertStringContainsString('href="/cms/seo" aria-current="page"', $html, 'The sidebar keeps SEO.');
+        self::assertStringContainsString('Aus den Seiten gemacht', $html);
+        self::assertMatchesRegularExpression('~<textarea[^>]+name="text"[^>]+placeholder="\# Testsite~', $html, 'The made one shows in the empty field.');
+        self::assertMatchesRegularExpression('~<textarea[^>]+disabled~', $html, 'Editors may only read it.');
+
+        $this->createUser('admin@example.org', ['admin']);
+        $admin = $this->signIn('admin@example.org');
+        $this->action('frootbox/seo/llms.update', ['language' => 'de', 'text' => '# Bohnenglück'], $admin);
+
+        $html = $this->html($this->request('GET', '/cms/seo/llms', session: $admin));
+        self::assertStringContainsString('Von Hand geschrieben', $html);
+        self::assertStringContainsString('># Bohnenglück' . "\n" . '</textarea>', $html);
+        self::assertStringContainsString('>Speichern<', $html);
     }
 }

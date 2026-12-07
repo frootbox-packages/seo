@@ -1,0 +1,59 @@
+{#- The llms.txt for language models (decision 0393): one card per address, empty for the file made from the pages. -#}
+{% extends '@backend/layout.twig' %}
+{% import '@backend/ui.twig' as ui %}
+{% set editable = can('frootbox/seo/llms.update') %}
+
+{% block title %}llms.txt · {{ t('SEO') }}{% endblock %}
+
+{% block content %}
+<div class="fb-stack fb-stack--lg">
+    <header class="fb-page-header">
+        <div class="fb-page-header__text">
+            <p class="fb-muted"><a href="{{ path('frootbox.seo.seo') }}">{{ t('SEO') }}</a></p>
+            <h1 class="fb-heading-1" tabindex="-1" data-fb-focus>llms.txt</h1>
+            <p class="fb-muted">{{ t('What language models such as ChatGPT or Claude read first about the website: a short summary and the most important pages in Markdown.') }}</p>
+        </div>
+    </header>
+
+    {% for entry in entries %}
+    {% set key = 'llms-' ~ entry.language %}
+    {% set address = entry.domain ? 'https://' ~ entry.domain ~ '/llms.txt' : path('frootbox.seo.llms') %}
+    <section class="fb-card" id="{{ key }}" aria-labelledby="{{ key }}-title">
+        <div class="fb-card__header">
+            <div class="fb-stack fb-stack--sm">
+                <h2 class="fb-heading-4" id="{{ key }}-title">{{ entry.domain ?? entry.title }}</h2>
+                {% if entry.text is null %}
+                    {{ ui.badge('neutral', t('Made from the pages')) }}
+                {% else %}
+                    {{ ui.badge('published', t('Written by hand')) }}
+                {% endif %}
+            </div>
+            {{ ui.button({label: t('Open'), href: address, variant: 'outline', icon: 'external', attrs: {target: '_blank'}}) }}
+        </div>
+        <div class="fb-card__body">
+            <fb-form action="frootbox/seo/llms.update" refresh="{{ key }}" done="{{ t('The llms.txt is saved and online.') }}">
+                <form class="fb-stack" novalidate>
+                    <input type="hidden" name="language" value="{{ entry.language }}">
+                    {{ ui.field({
+                        label: t('Text in Markdown'),
+                        name: 'text',
+                        id: key ~ '-text',
+                        multiline: true,
+                        value: entry.text ?? '',
+                        placeholder: entry.generated,
+                        hint: t('Left empty, the website makes the file from the published pages, as shown in the field. Changes go online when you save.'),
+                        disabled: not editable,
+                        attrs: {rows: 18, spellcheck: 'false', maxlength: 100000, lang: entry.language},
+                    }) }}
+                    {% if editable %}
+                    <div class="fb-form__actions">
+                        {{ ui.button({label: t('Save'), type: 'submit'}) }}
+                    </div>
+                    {% endif %}
+                </form>
+            </fb-form>
+        </div>
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}

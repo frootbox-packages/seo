@@ -1,6 +1,6 @@
 {
     "name": "frootbox/seo",
-    "description": "SEO for the Frootbox CMS: sitemap, robots.txt, Open Graph, structured data and a check of every page",
+    "description": "SEO for the Frootbox CMS: sitemap, robots.txt, llms.txt, Open Graph, structured data and a check of every page",
     "type": "frootbox-extension",
     "license": "MIT",
     "keywords": [

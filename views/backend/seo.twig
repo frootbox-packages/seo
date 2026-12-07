@@ -11,7 +11,7 @@
             <h1 class="fb-heading-1">{{ t('SEO') }}</h1>
             <p class="fb-muted">{{ t('What search engines show of each page. You change title and description in the settings of the page.') }}</p>
         </div>
-        <div class="fb-cluster">{{ ui.button({label: 'sitemap.xml', href: path('frootbox.seo.sitemap'), variant: 'outline', icon: 'external', attrs: {target: '_blank'}}) }}</div>
+        <div class="fb-cluster">{{ ui.button({label: 'llms.txt', href: path('frootbox.seo.seo.llms'), variant: 'outline'}) }}{{ ui.button({label: 'sitemap.xml', href: path('frootbox.seo.sitemap'), variant: 'outline', icon: 'external', attrs: {target: '_blank'}}) }}</div>
     </header>
 
     {% if warnings == 0 %}
