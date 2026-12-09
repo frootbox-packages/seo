@@ -30,6 +30,16 @@ publish the page.
 - **Notice:** good to know, e.g. a description that is a bit long, or
   a page that is excluded from search engines.
 
+## The company
+
+Under Settings, "Company" tells search engines who is behind the
+website: the type of the company, e.g. `LocalBusiness` or the more
+exact `ProfessionalService`, its address, phone, opening hours and
+profiles. The start page then carries these details for search
+engines. Write opening hours as days and times separated by
+semicolons, e.g. `Mo-Fr 09:00-12:00, 14:00-17:00; Sa 10:00-13:00`.
+Without a type nothing is said about the company.
+
 ## llms.txt
 
 Language models such as ChatGPT or Claude read `/llms.txt` to learn

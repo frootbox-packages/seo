@@ -30,6 +30,16 @@ wenn Du die Seite veröffentlichst.
 - **Hinweis:** gut zu wissen, z. B. eine etwas lange Beschreibung oder
   eine Seite, die von Suchmaschinen ausgenommen ist.
 
+## Die Firma
+
+Unter Einstellungen sagt „Firma“ Suchmaschinen, wer hinter der Website
+steht: der Typ, z. B. `LocalBusiness` oder genauer
+`ProfessionalService`, Adresse, Telefon, Öffnungszeiten und Profile.
+Die Startseite trägt diese Angaben dann für Suchmaschinen. Öffnungszeiten
+schreibst Du als Tage und Zeiten getrennt durch Semikolon, z. B.
+`Mo-Fr 09:00-12:00, 14:00-17:00; Sa 10:00-13:00`. Ohne Typ steht
+nichts zur Firma auf der Seite.
+
 ## llms.txt
 
 Sprachmodelle wie ChatGPT oder Claude lesen `/llms.txt`, um die

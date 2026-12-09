@@ -14,6 +14,7 @@ use Frootbox\Core\Navigation\Menus;
 use Frootbox\Core\View\BuildingHead;
 use Frootbox\Core\View\Head;
 use Frootbox\RichText\Html;
+use Frootbox\Seo\Organization\OrganizationData;
 
 /**
  * Open Graph, the Twitter card and structured data in the head of every
@@ -29,6 +30,7 @@ final readonly class ShareTags
         private Media $media,
         private MediaUrls $urls,
         private Menus $menus,
+        private OrganizationData $organization,
     ) {}
 
     public function __invoke(BuildingHead $event): void
@@ -68,7 +70,12 @@ final readonly class ShareTags
         $data = $head->start ? $this->website($head) : $this->breadcrumb($origin);
 
         if (null !== $data) {
-            $head->add('<script type="application/ld+json">' . json_encode($data, \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_HEX_TAG | \JSON_THROW_ON_ERROR) . '</script>');
+            $head->add(self::script($data));
+        }
+
+        // The company only on the start page, as search engines ask (decision 0401).
+        if ($head->start && null !== $organization = $this->organization->data((string) $head->canonical, $origin, $head->site)) {
+            $head->add(self::script($organization));
         }
     }
 
@@ -117,6 +124,7 @@ final readonly class ShareTags
             'name' => $head->site,
             'url' => $head->canonical,
             'inLanguage' => $head->language,
+            'publisher' => null === ($id = $this->organization->id((string) $head->canonical)) ? null : ['@id' => $id],
         ], static fn(mixed $value): bool => null !== $value);
     }
 
@@ -145,6 +153,14 @@ final readonly class ShareTags
             '@type' => 'BreadcrumbList',
             'itemListElement' => $items,
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private static function script(array $data): string
+    {
+        return '<script type="application/ld+json">' . json_encode($data, \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_HEX_TAG | \JSON_THROW_ON_ERROR) . '</script>';
     }
 
     /**

@@ -13,7 +13,11 @@ SEO for the [Frootbox CMS](https://github.com/Frootbox/frootbox):
 - Open Graph and Twitter card tags, with the first image of the page or
   the image of an object such as a news article
 - Structured data as JSON-LD: `WebSite` on the start page,
-  `BreadcrumbList` on the others
+  `BreadcrumbList` on the others, and the company on the start page
+  once the settings "Company" (`frootbox/seo.organization`) name a
+  type of schema.org such as `LocalBusiness`: name, address, phone,
+  email, opening hours in the short form (`Mo-Fr 09:00-17:00; Sa
+  10:00-13:00`), coordinates, logo, profiles and price range
 - The query `frootbox/seo/page.check` and the screen "SEO" in the backend
   with hints for each page: title and description missing, too short,
   too long or the same as on another page
