@@ -38,6 +38,8 @@ exact `ProfessionalService`, its address, phone, opening hours and
 profiles. The start page then carries these details for search
 engines. Write opening hours as days and times separated by
 semicolons, e.g. `Mo-Fr 09:00-12:00, 14:00-17:00; Sa 10:00-13:00`.
+Without walk-in customers leave the opening hours empty and name the
+places you work in under "Service area", e.g. `Meppen, Lingen, Emsland`.
 Without a type nothing is said about the company.
 
 ## llms.txt

@@ -37,8 +37,9 @@ steht: der Typ, z. B. `LocalBusiness` oder genauer
 `ProfessionalService`, Adresse, Telefon, Öffnungszeiten und Profile.
 Die Startseite trägt diese Angaben dann für Suchmaschinen. Öffnungszeiten
 schreibst Du als Tage und Zeiten getrennt durch Semikolon, z. B.
-`Mo-Fr 09:00-12:00, 14:00-17:00; Sa 10:00-13:00`. Ohne Typ steht
-nichts zur Firma auf der Seite.
+`Mo-Fr 09:00-12:00, 14:00-17:00; Sa 10:00-13:00`. Ohne Laufkundschaft lässt Du die Öffnungszeiten leer und nennst unter
+„Einzugsgebiet“ die Orte, in denen Du tätig bist, z. B.
+`Meppen, Lingen, Emsland`. Ohne Typ steht nichts zur Firma auf der Seite.
 
 ## llms.txt
 

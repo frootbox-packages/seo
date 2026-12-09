@@ -53,6 +53,7 @@ final class OrganizationTest extends SeoTestCase
             'country' => 'DE',
             'phone' => '+49 251 123456',
             'openingHours' => 'Mo-Fr 08:00-18:00; Sa 09:00-14:00',
+            'areaServed' => 'Münster, Telgte;  Warendorf, ',
             'coordinates' => '51.9607, 7.6261',
             'logo' => '/assets/acme/theme/logo.png',
             'profiles' => 'https://www.instagram.com/example https://www.linkedin.com/company/example',
@@ -60,18 +61,19 @@ final class OrganizationTest extends SeoTestCase
 
         $html = $this->html('/');
         self::assertStringContainsString('"@type":"WebSite","name":"Testsite","url":"https://example.org/","inLanguage":"de","publisher":{"@id":"https://example.org/#organization"}}', $html);
-        self::assertStringContainsString('<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://example.org/#organization","name":"Testsite","url":"https://example.org/","logo":"https://example.org/assets/acme/theme/logo.png","telephone":"+49 251 123456","address":{"@type":"PostalAddress","streetAddress":"Röstweg 1","postalCode":"48143","addressLocality":"Münster","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":51.9607,"longitude":7.6261},"openingHours":["Mo-Fr 08:00-18:00","Sa 09:00-14:00"],"sameAs":["https://www.instagram.com/example","https://www.linkedin.com/company/example"]}</script>', $html);
+        self::assertStringContainsString('<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://example.org/#organization","name":"Testsite","url":"https://example.org/","logo":"https://example.org/assets/acme/theme/logo.png","telephone":"+49 251 123456","address":{"@type":"PostalAddress","streetAddress":"Röstweg 1","postalCode":"48143","addressLocality":"Münster","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":51.9607,"longitude":7.6261},"areaServed":["Münster","Telgte","Warendorf"],"openingHours":["Mo-Fr 08:00-18:00","Sa 09:00-14:00"],"sameAs":["https://www.instagram.com/example","https://www.linkedin.com/company/example"]}</script>', $html);
         self::assertStringNotContainsString('#organization', $this->html('/ueber-uns'), 'Only on the start page.');
     }
 
     public function testAnOrganizationHasNoOpeningHours(): void
     {
         $this->runner()->run(new PublishPages([$this->page(null, ['de' => 'Start'])]));
-        $this->runner()->run(new UpdateSettings('frootbox/seo.organization', ['type' => 'Organization', 'name' => 'Rösterei GmbH', 'openingHours' => 'Mo-Fr 08:00-18:00', 'priceRange' => '€€']));
+        $this->runner()->run(new UpdateSettings('frootbox/seo.organization', ['type' => 'Organization', 'name' => 'Rösterei GmbH', 'openingHours' => 'Mo-Fr 08:00-18:00', 'priceRange' => '€€', 'areaServed' => 'Münsterland']));
         $html = $this->html('/');
         self::assertStringContainsString('"@type":"Organization","@id":"https://example.org/#organization","name":"Rösterei GmbH"', $html);
         self::assertStringNotContainsString('openingHours', $html, 'schema.org knows no opening hours of an organization.');
         self::assertStringNotContainsString('priceRange', $html);
+        self::assertStringContainsString('"areaServed":["Münsterland"]', $html, 'Every type has a service area.');
     }
 
     public function testTheSettingsRefuseHoursTheyCannotRead(): void

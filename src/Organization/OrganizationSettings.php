@@ -52,6 +52,9 @@ final readonly class OrganizationSettings
         #[Title('Opening hours'), Description('Days and times separated by semicolons, e.g. "Mo-Fr 09:00-12:00, 14:00-17:00; Sa 10:00-13:00".')]
         #[Pattern(OpeningHours::PATTERN), Length(max: 500)]
         public string $openingHours = '',
+        #[Title('Service area'), Description('Places or regions where the company works, separated by commas, e.g. "Meppen, Lingen, Emsland". Instead of opening hours for a company without walk-in customers.')]
+        #[Length(max: 1000)]
+        public string $areaServed = '',
         #[Title('Coordinates'), Description('Latitude and longitude, e.g. "52.6929, 7.2935".')]
         #[Pattern('^(-?[0-9]{1,2}(\.[0-9]+)?\s*,\s*-?[0-9]{1,3}(\.[0-9]+)?)?$'), Length(max: 60)]
         public string $coordinates = '',

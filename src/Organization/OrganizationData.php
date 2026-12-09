@@ -10,7 +10,8 @@ namespace Frootbox\Seo\Organization;
 
 /**
  * The JSON-LD of the company from its settings (decision 0401), with
- * "<start page>#organization" as @id; empty details are left out.
+ * "<start page>#organization" as @id; empty details are left out. The
+ * service area is a list of names (decision 0402).
  */
 final readonly class OrganizationData
 {
@@ -66,6 +67,7 @@ final readonly class OrganizationData
             // An address needs a street or a city, a country alone says nothing.
             'address' => '' !== ($address['streetAddress'] ?? '') || '' !== ($address['addressLocality'] ?? '') ? $address : null,
             'geo' => $organization ? null : $geo,
+            'areaServed' => array_values(array_filter(array_map(trim(...), self::split('/[,;]/', $settings->areaServed)), static fn(string $place): bool => '' !== $place)),
             'openingHours' => $organization ? [] : OpeningHours::parse($settings->openingHours),
             'priceRange' => $organization ? '' : trim($settings->priceRange),
             'sameAs' => $profiles,

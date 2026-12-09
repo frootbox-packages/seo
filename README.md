@@ -16,7 +16,7 @@ SEO for the [Frootbox CMS](https://github.com/Frootbox/frootbox):
   `BreadcrumbList` on the others, and the company on the start page
   once the settings "Company" (`frootbox/seo.organization`) name a
   type of schema.org such as `LocalBusiness`: name, address, phone,
-  email, opening hours in the short form (`Mo-Fr 09:00-17:00; Sa
+  email, service area, opening hours in the short form (`Mo-Fr 09:00-17:00; Sa
   10:00-13:00`), coordinates, logo, profiles and price range
 - The query `frootbox/seo/page.check` and the screen "SEO" in the backend
   with hints for each page: title and description missing, too short,
