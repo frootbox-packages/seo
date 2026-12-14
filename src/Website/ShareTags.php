@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Frootbox\Seo\Website;
 
+use Frootbox\Core\Media\Crop;
 use Frootbox\Core\Media\Media;
 use Frootbox\Core\Media\MediaUrls;
 use Frootbox\Core\Navigation\Menus;
@@ -91,6 +92,10 @@ final readonly class ShareTags
             return null;
         }
 
+        // The part the place shows (decision 0427), as a smaller image.
+        $crop = Crop::of($head->image);
+        $medium = $crop?->apply($medium) ?? $medium;
+
         // The largest step of the ladder up to the wanted width, never larger than the original.
         $width = MediaUrls::WIDTHS[0];
 
@@ -102,7 +107,7 @@ final readonly class ShareTags
 
         $formats = $this->urls->formats($medium);
         // The fallback format, JPEG or PNG, comes last: not every network reads AVIF or WebP.
-        $url = $this->urls->url($medium, $width, 0, array_pop($formats) ?? 'jpg');
+        $url = $this->urls->url($medium, $width, 0, array_pop($formats) ?? 'jpg', $crop);
 
         return [
             // A public bucket has its own host (decision 0268).
