@@ -12,8 +12,8 @@ use Frootbox\Core\Action\AsQuery;
 use Frootbox\Core\Action\Query;
 use Frootbox\Core\Action\Schema\Description;
 use Frootbox\Core\Action\Schema\Pattern;
-use Frootbox\Core\Config\Config;
 use Frootbox\Core\Language\Languages;
+use Frootbox\Core\Language\SiteName;
 use Frootbox\Core\Page\PageNode;
 use Frootbox\Core\Page\PageReader;
 use Frootbox\Core\Page\TranslationData;
@@ -46,11 +46,10 @@ final readonly class CheckPages implements Query
     /**
      * @return list<PageCheck>
      */
-    public function handle(PageReader $reader, Languages $languages, Config $config): array
+    public function handle(PageReader $reader, Languages $languages, SiteName $siteName): array
     {
         $nodes = $reader->nodes();
         $visibility = $reader->visibility($nodes);
-        $site = $config->string('app.name', 'Frootbox');
         $checks = [];
 
         foreach ($languages->codes() as $language) {
@@ -58,6 +57,7 @@ final readonly class CheckPages implements Query
                 continue;
             }
 
+            $site = $siteName->in($language);
             $pages = [];
 
             foreach ($nodes as $id => $node) {

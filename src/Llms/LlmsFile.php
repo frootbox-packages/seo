@@ -8,9 +8,9 @@ declare(strict_types=1);
 
 namespace Frootbox\Seo\Llms;
 
-use Frootbox\Core\Config\Config;
 use Frootbox\Core\Language\Language;
 use Frootbox\Core\Language\Languages;
+use Frootbox\Core\Language\SiteName;
 use Frootbox\Core\Page\PageOutline;
 use Frootbox\Core\Page\PageReader;
 use Frootbox\Core\Url\Addresses;
@@ -38,7 +38,7 @@ final readonly class LlmsFile
         private PageReader $reader,
         private Urls $urls,
         private Languages $languages,
-        private Config $config,
+        private SiteName $siteName,
     ) {}
 
     /**
@@ -85,7 +85,7 @@ final readonly class LlmsFile
     {
         $domain = $this->languages->get($language)->domain;
         $codes = array_values(array_map(static fn(Language $other): string => $other->code, array_filter($this->languages->all(), static fn(Language $other): bool => $other->domain === $domain)));
-        $lines = ['# ' . self::inline($this->config->string('app.name', 'Frootbox'))];
+        $lines = ['# ' . self::inline($this->siteName->in($language))];
         $sections = [];
         $summary = null;
 
